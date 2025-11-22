@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقالات - کدلند</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'vazir': ['Vazirmatn', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-vazir bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    
+    <!-- Header (Same as index.html) -->
+    <!-- هدر یکسان برای همه صفحات (کپی کن تو articles.html, article.html, add-article.html) -->
+<header class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-50 transition-colors">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <h1 class="text-3xl font-bold text-green-600 dark:text-green-400 flex items-center gap-2">
+          <span class="text-4xl">💻</span> کدلند
+        </h1>
+      </a>
+      <nav class="hidden md:flex items-center space-x-8 space-x-reverse text-lg">
+        <a href="index.html" class="hover:text-green-600 dark:hover:text-green-400 transition">خانه</a>
+        <a href="articles.html" class="hover:text-green-600 dark:hover:text-green-400 transition font-bold text-green-600 dark:text-green-400">مقالات</a>
+        <a href="add-article.html" class="hover:text-green-600 dark:hover:text-green-400 transition">+ مقاله جدید</a>
+      </nav>
+      
+    </div>
+    <!-- منوی موبایل -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-700 mt-2 pb-4">
+      <nav class="flex flex-col space-y-2 px-4 pt-4 text-lg">
+        <a href="index.html" class="py-2 hover:text-green-600 dark:hover:text-green-400">خانه</a>
+        <a href="articles.html" class="py-2 font-bold text-green-600 dark:text-green-400">مقالات</a>
+        <a href="add-article.html" class="py-2 hover:text-green-600 dark:hover:text-green-400">+ مقاله جدید</a>
+      </nav>
+    </div>
+  </header>
+    
+    <!-- Page Header -->
+    <section class="bg-gradient-to-br from-primary-500 via-primary-600 to-primary-700 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">همه مقالات</h1>
+            <p class="text-lg text-primary-100">مجموعه کامل مقالات آموزشی برنامه‌نویسی</p>
+        </div>
+    </section>
+    
+    <!-- Filter and Search -->
+    <section class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-4 mb-8">
+            <div class="flex-1">
+                <input type="text" id="searchInput" placeholder="جستجو در مقالات..." 
+                       class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500">
+            </div>
+            <select id="categoryFilter" class="px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <option value="">همه دسته‌بندی‌ها</option>
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+                <option value="react">React</option>
+                <option value="nodejs">Node.js</option>
+                <option value="html-css">HTML & CSS</option>
+                <option value="other">سایر</option>
+            </select>
+        </div>
+        
+        <!-- Articles Grid -->
+        <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Articles will be loaded dynamically -->
+        </div>
+        
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-12">
+            <p class="text-gray-500 dark:text-gray-400 text-lg">نتیجه‌ای یافت نشد</p>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-900 text-gray-300 py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">کدلند</h3>
+                    <p class="text-gray-400">پلتفرم آموزشی حرفه‌ای برای یادگیری برنامه‌نویسی</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">لینک‌های سریع</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-primary-400 transition-colors">خانه</a></li>
+                        <li><a href="articles.html" class="hover:text-primary-400 transition-colors">مقالات</a></li>
+                        <li><a href="add-article.html" class="hover:text-primary-400 transition-colors">افزودن مقاله</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">تماس با ما</h3>
+                    <p class="text-gray-400">ایمیل: info@codeland.ir</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; ۱۴۰۳ کدلند. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

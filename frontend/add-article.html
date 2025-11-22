@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>افزودن مقاله - کدلند</title>
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- فونت وزیرمتن -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+
+  <!-- هدر یکسان و خفن -->
+  <header class="bg-gray-800 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <h1 class="text-3xl font-bold text-green-400 flex items-center gap-2">
+          کدلند
+        </h1>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-lg">
+        <a href="index.html" class="hover:text-green-400 transition">خانه</a>
+        <a href="articles.html" class="text-green-400 font-bold">مقالات</a>
+        <a href="add-article.html" class="text-green-400">+ مقاله جدید</a>
+      </nav>
+      <button id="mobileMenuBtn" class="md:hidden text-2xl">
+        
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
+      <div class="px-6 py-4 space-y-3 text-lg">
+        <a href="index.html" class="block hover:text-green-400">خانه</a>
+        <a href="articles.html" class="block text-green-400 font-bold">مقالات</a>
+        <a href="add-article.html" class="block text-green-400">+ مقاله جدید</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- عنوان صفحه -->
+  <div class="bg-gradient-to-r from-green-600 to-emerald-600 py-12 text-center">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-3">افزودن مقاله جدید</h1>
+      <p class="text-green-100 text-lg">فقط بنویس، بقیه‌ش با ماست!</p>
+    </div>
+  </div>
+
+  <!-- فرم ساده و تمیز -->
+  <main class="container mx-auto px-6 py-12 max-w-3xl">
+    <div class="bg-gray-800 rounded-2xl shadow-xl p-8 border border-gray-700">
+      <form id="addArticleForm" class="space-y-7">
+        
+        <!-- عنوان -->
+        <div>
+          <label class="block text-green-400 font-semibold mb-2">عنوان مقاله</label>
+          <input type="text" id="articleTitle" required placeholder="مثلاً: آموزش کامل HTML در ۳۰ دقیقه"
+                 class="w-full px-5 py-4 bg-gray-900 border border-gray-700 rounded-xl focus:outline-none focus:border-green-500 transition">
+        </div>
+
+        <!-- دسته‌بندی -->
+        <div>
+          <label class="block text-green-400 font-semibold mb-2">دسته‌بندی</label>
+          <select id="articleCategory" required class="w-full px-5 py-4 bg-gray-900 border border-gray-700 rounded-xl focus:outline-none focus:border-green-500">
+            <option value="">انتخاب کن...</option>
+            <option value="html-css">HTML & CSS</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="react">React</option>
+            <option value="other">سایر</option>
+          </select>
+        </div>
+
+        <!-- عکس (اختیاری) -->
+        <div>
+          <label class="block text-green-400 font-semibold mb-2">لینک عکس مقاله (اختیاری)</label>
+          <input type="url" id="articleImage" placeholder="https://example.com/photo.jpg"
+                 class="w-full px-5 py-4 bg-gray-900 border border-gray-700 rounded-xl focus:outline-none focus:border-green-500">
+          <p class="text-gray-500 text-sm mt-2">مثلاً از Unsplash یا Pexels کپی کن</p>
+        </div>
+
+        <!-- خلاصه -->
+        <div>
+          <label class="block text-green-400 font-semibold mb-2">خلاصه کوتاه (حداکثر ۲ خط)</label>
+          <textarea id="articleExcerpt" rows="3" required placeholder="این مقاله درباره چی هست؟ یه جمله جذاب بنویس..."
+                    class="w-full px-5 py-4 bg-gray-900 border border-gray-700 rounded-xl focus:outline-none focus:border-green-500"></textarea>
+        </div>
+
+        <!-- محتوا -->
+        <div>
+          <label class="block text-green-400 font-semibold mb-2">محتوای کامل مقاله</label>
+          <textarea id="articleContent" rows="12" required placeholder="اینجا متن کامل مقاله رو بنویس...&#10;&#10;برای کد از این قالب استفاده کن:&#10;&lt;pre&gt;&lt;code class=&quot;language-javascript&quot;&gt;&#10;console.log(&quot;سلام دنیا&quot;);&#10;&lt;/code&gt;&lt;/pre&gt;"
+                    class="w-full px-5 py-4 bg-gray-900 border border-gray-700 rounded-xl focus:outline-none focus:border-green-500 font-mono text-sm"></textarea>
+        </div>
+
+        <!-- نویسنده -->
+        <div>
+          <label class="block text-green-400 font-semibold mb-2">اسم تو (نویسنده)</label>
+          <input type="text" id="articleAuthor" required placeholder="مثلاً: علی رضایی"
+                 class="w-full px-5 py-4 bg-gray-900 border border-gray-700 rounded-xl focus:outline-none focus:border-green-500">
+        </div>
+
+        <!-- دکمه -->
+        <div class="text-center pt-6">
+          <button type="submit" class="bg-green-600 hover:bg-green-500 text-white font-bold text-xl px-12 py-5 rounded-2xl transition transform hover:scale-105 shadow-lg">
+            انتشار مقاله
+          </button>
+        </div>
+      </form>
+
+      <!-- پیام موفقیت -->
+      <div id="successMessage" class="hidden mt-8 p-6 bg-green-900 border border-green-600 rounded-xl text-center">
+        <p class="text-2xl font-bold text-green-300">مقاله با موفقیت منتشر شد!</p>
+        <p class="text-green-200 mt-2">در حال انتقال به صفحه مقالات...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- فوتر ساده -->
+  <footer class="bg-gray-800 text-center py-10 mt-20 border-t border-gray-700">
+    <p class="text-gray-400">ساخته شده با کدلند — پروژه دانشگاهی ۱۴۰۴</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // منوی موبایل
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

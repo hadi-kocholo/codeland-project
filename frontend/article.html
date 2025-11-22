@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقاله - کدلند</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'vazir': ['Vazirmatn', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-vazir bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    
+    <!-- Header -->
+    <!-- هدر یکسان برای همه صفحات (کپی کن تو articles.html, article.html, add-article.html) -->
+<header class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-50 transition-colors">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-3">
+        <h1 class="text-3xl font-bold text-green-600 dark:text-green-400 flex items-center gap-2">
+          <span class="text-4xl">💻</span> کدلند
+        </h1>
+      </a>
+      <nav class="hidden md:flex items-center space-x-8 space-x-reverse text-lg">
+        <a href="index.html" class="hover:text-green-600 dark:hover:text-green-400 transition">خانه</a>
+        <a href="articles.html" class="hover:text-green-600 dark:hover:text-green-400 transition font-bold text-green-600 dark:text-green-400">مقالات</a>
+        <a href="add-article.html" class="hover:text-green-600 dark:hover:text-green-400 transition">+ مقاله جدید</a>
+      </nav>
+      
+    </div>
+    <!-- منوی موبایل -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-gray-700 mt-2 pb-4">
+      <nav class="flex flex-col space-y-2 px-4 pt-4 text-lg">
+        <a href="index.html" class="py-2 hover:text-green-600 dark:hover:text-green-400">خانه</a>
+        <a href="articles.html" class="py-2 font-bold text-green-600 dark:text-green-400">مقالات</a>
+        <a href="add-article.html" class="py-2 hover:text-green-600 dark:hover:text-green-400">+ مقاله جدید</a>
+      </nav>
+    </div>
+  </header>
+    
+    <!-- Article Content -->
+    <article class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Article will be loaded dynamically -->
+        <div id="articleContent">
+            <!-- Content will be inserted here by JavaScript -->
+        </div>
+        
+        <!-- Comments Section -->
+        <section class="mt-16 border-t border-gray-200 dark:border-gray-700 pt-8">
+            <h2 class="text-2xl font-bold mb-6">نظرات</h2>
+            
+            <!-- Comment Form -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-md mb-8">
+                <h3 class="text-lg font-semibold mb-4">نظر خود را بنویسید</h3>
+                <form id="commentForm" class="space-y-4">
+                    <div>
+                        <label for="commentName" class="block text-sm font-medium mb-2">نام</label>
+                        <input type="text" id="commentName" required
+                               class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    <div>
+                        <label for="commentEmail" class="block text-sm font-medium mb-2">ایمیل</label>
+                        <input type="email" id="commentEmail" required
+                               class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    <div>
+                        <label for="commentText" class="block text-sm font-medium mb-2">نظر</label>
+                        <textarea id="commentText" rows="4" required
+                                  class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
+                    </div>
+                    <button type="submit" class="bg-primary-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary-700 transition-colors">
+                        ارسال نظر
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Comments List -->
+            <div id="commentsList" class="space-y-6">
+                <!-- Comments will be loaded dynamically -->
+            </div>
+            
+            <!-- No Comments Message -->
+            <div id="noComments" class="text-center py-8 text-gray-500 dark:text-gray-400">
+                <p>هنوز نظری ثبت نشده است. اولین نفری باشید که نظر می‌دهد!</p>
+            </div>
+        </section>
+    </article>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 dark:bg-gray-900 text-gray-300 py-12 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">کدلند</h3>
+                    <p class="text-gray-400">پلتفرم آموزشی حرفه‌ای برای یادگیری برنامه‌نویسی</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">لینک‌های سریع</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="hover:text-primary-400 transition-colors">خانه</a></li>
+                        <li><a href="articles.html" class="hover:text-primary-400 transition-colors">مقالات</a></li>
+                        <li><a href="add-article.html" class="hover:text-primary-400 transition-colors">افزودن مقاله</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-4">تماس با ما</h3>
+                    <p class="text-gray-400">ایمیل: info@codeland.ir</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; ۱۴۰۳ کدلند. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+

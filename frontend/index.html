@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>کدلند | آموزش برنامه‌نویسی از صفر تا صد</title>
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Vazirmatn Font (هماهنگ با بقیه) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Highlight.js برای کدهای رنگی (هماهنگ با github-dark) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  
+  <style>
+    body { font-family: 'Vazirmatn', 'Inter', sans-serif; }
+    .hljs { border-radius: 12px; padding: 1.5rem !important; }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+  <!-- Header -->
+  <header class="bg-white dark:bg-gray-800 shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-green-600 dark:text-green-400 flex items-center gap-2">
+            <span class="text-3xl">💻</span> کدلند
+          </h1>
+      <nav class="space-x-6 space-x-reverse">
+        <a href="index.html" class="hover:text-indigo-600 transition">خانه</a>
+        <a href="articles.html" class="hover:text-indigo-600 transition">مقالات</a>
+        <a href="add-article.html" class="hover:text-indigo-600 transition">+ مقاله جدید</a>
+       
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white py-20">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-5xl font-bold mb-6">به کدلند خوش اومدی!</h2>
+        <p class="text-xl mb-8 leading-relaxed">مرکز آموزش رایگان و حرفه‌ای برنامه‌نویسی<br>HTML • CSS • JavaScript • Python • طراحی وب و خیلی چیزای دیگه...</p>
+      <a href="articles.html" class="bg-white text-indigo-600 px-8 py-4 rounded-full text-lg font-bold hover:bg-gray-100 transition">
+        شروع یادگیری
+      </a>
+    </div>
+  </section>
+
+  <!-- Latest Articles -->
+  <section class="container mx-auto px-4 py-16">
+    <h2 class="text-4xl font-bold text-center mb-12">جدیدترین مقالات</h2>
+    <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">  <!-- ID رو به articlesGrid تغییر دادم -->
+      <!-- مقالات با JS پر میشن -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-10">
+    <div class="container mx-auto px-4 text-center">
+      <p>ساخته شده با ❤️ برای پروژه دانشگاهی — ۱۴۰۴</p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

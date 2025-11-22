@@ -1,0 +1,52 @@
+[
+    {
+      "id": 1,
+      "title": "آموزش کامل HTML در ۳۰ دقیقه",
+      "excerpt": "یادگیری تمام تگ‌های مهم HTML با مثال عملی",
+      "author": "علی رضایی",
+      "category": "html-css",
+      "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
+      "date": "۱۴۰۴/۰۹/۰۱",
+      "content": "<p>HTML پایه و اساس همه وب‌سایت‌هاست...</p><pre><code class=\"language-html\">&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;سلام دنیا&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;اولین صفحه من&lt;/h1&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>"
+    },
+    {
+      "id": 2,
+      "title": "معرفی Flexbox در CSS",
+      "excerpt": "چیدمان حرفه‌ای و ریسپانسیو بدون دردسر",
+      "author": "مریم حسینی",
+      "category": "html-css",
+      "image": "https://images.unsplash.com/photo-1593720219276-0b2e946c6e4f?w=800",
+      "date": "۱۴۰۴/۰۸/۲۸",
+      "content": "<p>Flexbox یکی از بهترین ابزارهای CSS برای چیدمان...</p><pre><code class=\"language-css\">.container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n}</code></pre>"
+    },
+    {
+      "id": 3,
+      "title": "جاوااسکریپت مقدماتی – متغیرها و توابع",
+      "excerpt": "شروع برنامه‌نویسی واقعی با JS",
+      "author": "رضا محمدی",
+      "category": "javascript",
+      "image": "https://images.unsplash.com/photo-1627398242454-45c5a5c1c78e?w=800",
+      "date": "۱۴۰۴/۰۸/۲۵",
+      "content": "<p>جاوااسکریپت زبان اصلی وب هست...</p><pre><code class=\"language-javascript\">let name = \"کدلند\";\nfunction sayHello() {\n  console.log(\"سلام \" + name);\n}\nsayHello();</code></pre>"
+    },
+    {
+      "id": 4,
+      "title": "پایتون برای مبتدیان – اولین برنامه",
+      "excerpt": "چرا پایتون بهترین زبان برای شروع است؟",
+      "author": "سارا احمدی",
+      "category": "python",
+      "image": "https://images.unsplash.com/photo-1526379096681-6d9667f0b96d?w=800",
+      "date": "۱۴۰۴/۰۸/۲۰",
+      "content": "<p>پایتون به خاطر خوانایی بالا...</p><pre><code class=\"language-python\">print(\"سلام دنیا!\")\nname = input(\"اسمت چیه؟ \")\nprint(f\"خوش اومدی {name}!\")</code></pre>"
+    },
+    {
+      "id": 5,
+      "title": "معرفی React.js – ساخت اولین کامپوننت",
+      "excerpt": "آینده توسعه وب با React",
+      "author": "امیرحسین",
+      "category": "react",
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800",
+      "date": "۱۴۰۴/۰۸/۱۵",
+      "content": "<p>React یک کتابخانه قدرتمند برای ساخت UI...</p><pre><code class=\"language-jsx\">function App() {\n  return &lt;h1&gt;سلام از React!&lt;/h1&gt;\n}\nReactDOM.render(&lt;App /&gt;, document.getElementById('root'));</code></pre>"
+    }
+  ]
